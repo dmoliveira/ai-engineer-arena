@@ -107,6 +107,7 @@ function loadFocusMode() {
 function setFocusMode(enabled) {
   document.body.classList.toggle("focus-mode", enabled);
   focusModeBtn.classList.toggle("active", enabled);
+  focusModeBtn.setAttribute("aria-pressed", String(enabled));
   focusModeBtn.textContent = enabled ? "Exit Focus" : "Focus Mode";
   localStorage.setItem(FOCUS_MODE_KEY, String(enabled));
 }

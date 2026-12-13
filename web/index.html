@@ -23,6 +23,7 @@
       <a href="#progress">Progress</a>
       <a href="#paths">Paths</a>
       <a href="./wiki/">Docs</a>
+      <button id="focusModeBtn" class="focus-btn" type="button" aria-pressed="false">Focus Mode</button>
       <a href="https://github.com/dmoliveira/ai-engineer-arena/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
     </nav>
 
@@ -37,7 +38,17 @@
       </div>
     </aside>
 
-    <aside id="onboardingNudge" class="onboarding-nudge" hidden>
+    <main class="layout">
+      <section class="hero panel">
+        <p class="eyebrow">AI Engineer Arena</p>
+        <h1>Practice Python, data and ML.</h1>
+        <p>Choose a problem, edit the solution and run the tests in your browser.</p>
+        <div class="hero-actions">
+          <a class="contribute-btn" href="#problems">Pick a problem ↓</a>
+          <a class="donate-btn" href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00" target="_blank" rel="noopener noreferrer">Support the project ❤</a>
+        </div>
+      </section>
+      <aside id="onboardingNudge" class="onboarding-nudge" hidden>
       <h3>Quick start</h3>
       <ol>
         <li>Pick a path or topic.</li>
@@ -45,25 +56,7 @@
         <li>Use Focus Mode for distraction-free solving.</li>
       </ol>
       <button id="onboardingDoneBtn" type="button">Got it</button>
-    </aside>
-
-    <main class="layout">
-      <section class="hero panel">
-        <p class="eyebrow">AI Engineer Arena</p>
-        <h1>Practice coding, data, and ML in one path.</h1>
-        <p>
-          Start with easy challenges, level up to advanced problem solving, and validate your ideas with public tests directly in browser.
-        </p>
-        <div class="hero-actions">
-          <button id="focusModeBtn" class="focus-btn" type="button">Focus Mode</button>
-          <a class="contribute-btn" href="https://github.com/dmoliveira/ai-engineer-arena/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
-            Contribute to Arena
-          </a>
-          <a class="donate-btn" href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00" target="_blank" rel="noopener noreferrer">
-            Support the project ❤
-          </a>
-        </div>
-      </section>
+      </aside>
 
       <section id="problems" class="panel list-panel">
         <div class="row">

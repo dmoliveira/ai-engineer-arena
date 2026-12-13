@@ -20,9 +20,7 @@ body {
   min-height: 100vh;
   font-family: "Space Grotesk", sans-serif;
   color: var(--text);
-  background: radial-gradient(circle at 12% 15%, #1d9c89 0%, transparent 28%),
-    radial-gradient(circle at 85% 10%, #f29e4c 0%, transparent 18%),
-    linear-gradient(135deg, var(--bg-0), var(--bg-1), var(--bg-2));
+  background: linear-gradient(#102936, #08151e 45rem);
 }
 
 .top-nav {
@@ -166,7 +164,7 @@ body {
   margin: 2rem auto 3rem;
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   animation: rise 500ms ease-out;
 }
 
@@ -697,3 +695,45 @@ pre {
     grid-template-columns: 1fr;
   }
 }
+
+.layout { width: min(1240px, 95%); margin-top: 1.25rem; }
+.panel { min-width: 0; background: #102532; border-color: #294653; }
+.top-nav { flex-wrap: wrap; align-items: center; }
+.top-nav a { padding: .5rem .7rem; font-size: .88rem; border: 0; }
+.top-nav .focus-btn { background: #94ebda; color: #0f282c; border-radius: .5rem; }
+.hero {
+  background: linear-gradient(90deg, #091c26 35%, transparent 88%),
+    url("ai-engineer-arena.webp") right center / 61% auto no-repeat, #091c26;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.hero h1 { max-width: 18ch; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.02; letter-spacing: -.045em; }
+.hero p { max-width: min(48%, 50ch); line-height: 1.5; }
+.hero-actions .donate-btn { margin: 0; background: #0d2432; color: #ffce93; border-color: #916843; }
+.hero-actions .contribute-btn { color: #0b2131; background: #ffcb90; }
+.layout .onboarding-nudge {
+  position: static; grid-column: 1 / -1; width: auto; max-width: none;
+  border: 1px solid #355468; box-shadow: none; padding: .65rem 1rem;
+}
+.onboarding-nudge:not([hidden]) { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.onboarding-nudge h3, .onboarding-nudge ol { margin: 0; }
+.onboarding-nudge ol { display: flex; gap: .25rem 2rem; flex-wrap: wrap; flex: 1 1 65%; }
+.focus-mode .onboarding-nudge, .focus-mode .top-nav a:is([href="#progress"], [href="#paths"]) { display: none; }
+.row { flex-wrap: wrap; }
+.row > *, .controls-grid > *, .controls-grid select, .search-row input { min-width: 0; max-width: 100%; }
+.controls-grid label:not(.toggle-label) { flex-direction: column; align-items: stretch; gap: .3rem; font-size: .84rem; color: #bdced5; }
+.controls-grid select { width: 100%; }
+.search-row input { flex: 1; }
+.list-panel :is(input[type=search], select), .run-panel button { min-height: 42px; }
+.run-panel textarea { line-height: 1.65; font-size: .95rem; }
+.panel :is(h2, p, li) { overflow-wrap: anywhere; }
+.panel pre { overflow: auto; }
+:focus-visible { outline: 3px solid #ffcb90; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .hero { background: linear-gradient(#07192217, #091c26 9rem), url("ai-engineer-arena.webp") center top / 100% auto no-repeat, #091c26; padding-top: 8rem; }
+  .hero p { max-width: 100%; }
+  .top-nav { position: static; gap: .15rem; }
+  .top-nav a { padding: .45rem; }
+  .onboarding-nudge ol { display: block; flex-basis: 100%; }
+  .layout { gap: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .layout, .support-nudge { animation: none; } }

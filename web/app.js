@@ -159,6 +159,29 @@ function maybeShowSupportNudge(solvedCount, solvedProblemTitle) {
 
 function renderProgress() {
   const progress = loadProgress();
+  const lanes = document.querySelector(".practice-lanes");
+  if (!lanes.children.length) {
+    for (const level of ["easy", "medium", "hard"]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.level = level;
+      button.innerHTML = `<strong>${level}</strong><span></span><i></i>`;
+      button.onclick = () => {
+        difficultyFilter.value = difficultyFilter.value === level ? "all" : level;
+        onFilterChange();
+      };
+      lanes.append(button);
+    }
+    lanes.hidden = false;
+  }
+  for (const button of lanes.children) {
+    const level = button.dataset.level;
+    const pool = problems.filter(problem => problem.difficulty === level);
+    const done = pool.filter(problem => progress[problem.id]).length;
+    button.setAttribute("aria-pressed", String(difficultyFilter.value === level));
+    button.querySelector("span").textContent = `${done} / ${pool.length} solved`;
+    button.style.setProperty("--done", `${100 * done / (pool.length || 1)}%`);
+  }
   const solved = Object.values(progress).filter(Boolean).length;
   progressStats.textContent = `${solved} solved of ${problems.length} loaded`;
   renderRecommendation(progress);
